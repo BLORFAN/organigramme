@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Organigrammes - STI2D</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --info: #17a2b8;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary), #34495e);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .sti2d-badge {
+            background-color: var(--success);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            background-color: white;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 0;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-align: center;
+            flex: 1;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .tab-content {
+            display: none;
+            background-color: white;
+            padding: 30px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .module {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .module:last-child {
+            border-bottom: none;
+        }
+        
+        .module-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .module-title:before {
+            content: "📚";
+            font-size: 1.5rem;
+        }
+        
+        .submodule {
+            margin-bottom: 25px;
+        }
+        
+        .submodule h3 {
+            color: var(--info);
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 4px solid var(--info);
+        }
+        
+        .concept {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--info);
+        }
+        
+        .concept h4 {
+            color: var(--info);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .concept h4:before {
+            content: "💡";
+        }
+        
+        .symbols-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .symbol-card {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .symbol-shape {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .symbol-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .exercise-section {
+            margin-bottom: 40px;
+        }
+        
+        .exercise {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 6px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .exercise:hover {
+            transform: translateY(-5px);
+        }
+        
+        .exercise h2 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .exercise h2:before {
+            content: "📋";
+            font-size: 1.5rem;
+        }
+        
+        .exercise h3 {
+            color: var(--secondary);
+            margin: 15px 0 10px;
+        }
+        
+        .exercise ul, .exercise ol {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+        
+        .exercise li {
+            margin-bottom: 8px;
+        }
+        
+        .correction {
+            background-color: #e8f5e8;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 6px solid var(--success);
+            margin-bottom: 20px;
+        }
+        
+        .correction h2 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #d4edda;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .correction h2:before {
+            content: "✅";
+            font-size: 1.5rem;
+        }
+        
+        .mermaid-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .mermaid-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+        
+        .mermaid-container.zoomed {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1.8);
+            width: 90vw;
+            height: 90vh;
+            z-index: 1000;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 0 0 100vmax rgba(0,0,0,0.8);
+            overflow: auto;
+            cursor: zoom-out;
+        }
+        
+        .mermaid {
+            margin: 0 auto;
+            transition: transform 0.3s ease;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .mermaid-container:hover .mermaid {
+            transform: scale(1.05);
+        }
+        
+        .mermaid-container.zoomed .mermaid {
+            transform: scale(1);
+        }
+        
+        .zoom-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .mermaid-container:hover .zoom-indicator {
+            opacity: 1;
+        }
+        
+        .mermaid-container.zoomed .zoom-indicator {
+            content: "Cliquer pour réduire";
+            opacity: 1;
+        }
+        
+        .explanation {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .explanation h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .explanation h3:before {
+            content: "💡";
+            font-size: 1.2rem;
+        }
+        
+        .key-points {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .key-points h3 {
+            color: #1565c0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .key-points h3:before {
+            content: "🔑";
+            font-size: 1.2rem;
+        }
+        
+        .important-note {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .important-note h4 {
+            color: var(--warning);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .important-note h4:before {
+            content: "⚠️";
+        }
+        
+        .application-card {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--info);
+        }
+        
+        .application-card h4 {
+            color: var(--info);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .application-card h4:before {
+            content: "🔧";
+        }
+        
+        code {
+            background-color: #f1f1f1;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #c7254e;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .footer p {
+            margin-bottom: 5px;
+        }
+        
+        .author-signature {
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+        
+        .academic-year {
+            color: var(--info);
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        .btn-info {
+            background-color: var(--info);
+        }
+        
+        .btn-info:hover {
+            background-color: #138496;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        
+        .diagram-placeholder {
+            color: #7f8c8d;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .course-objectives {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--info);
+        }
+        
+        .course-objectives h3 {
+            color: var(--info);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .course-objectives h3:before {
+            content: "🎯";
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+            
+            .exercise, .correction {
+                padding: 20px;
+            }
+            
+            .mermaid-container {
+                padding: 15px;
+            }
+            
+            .mermaid-container.zoomed {
+                transform: translate(-50%, -50%) scale(1.2);
+                width: 95vw;
+                height: 95vh;
+                padding: 20px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .symbols-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CRÉER UN ORGANIGRAMME - COURS STI2D</h1>
+            <p>Apprendre à concevoir et représenter des processus techniques</p>
+            <div class="sti2d-badge">Spécialité Sciences et Technologies de l'Industrie et du Développement Durable</div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="course">Cours</div>
+            <div class="tab" data-tab="examples">Exemples</div>
+            <div class="tab" data-tab="exercises">Exercices</div>
+            <div class="tab" data-tab="solutions">Solutions</div>
+            <div class="tab" data-tab="resources">Ressources</div>
+        </div>
+
+        <!-- ONGLET COURS -->
+        <div class="tab-content active" id="course">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">Cours Complet : Créer un Organigramme</h2>
+            
+            <div class="course-objectives">
+                <h3>Objectifs du cours</h3>
+                <ul>
+                    <li>Comprendre les principes fondamentaux des organigrammes</li>
+                    <li>Maîtriser les symboles normalisés et leur utilisation</li>
+                    <li>Appliquer une méthodologie de création rigoureuse</li>
+                    <li>Réaliser des organigrammes pour des applications STI2D</li>
+                </ul>
+            </div>
+            
+            <!-- MODULE 1 -->
+            <div class="module">
+                <h2 class="module-title">Module 1 : Introduction aux Organigrammes</h2>
+                
+                <div class="submodule">
+                    <h3>1.1 Qu'est-ce qu'un organigramme ?</h3>
+                    <div class="concept">
+                        <h4>Définition</h4>
+                        <p>Représentation schématique des étapes d'un processus ou d'un algorithme</p>
+                    </div>
+                    
+                    <div class="concept">
+                        <h4>Utilité en STI2D</h4>
+                        <ul>
+                            <li>Conception de systèmes</li>
+                            <li>Programmation de microcontrôleurs</li>
+                            <li>Analyse de processus industriels</li>
+                            <li>Communication technique</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="submodule">
+                    <h3>1.2 Les différents types d'organigrammes</h3>
+                    <ul>
+                        <li><strong>Organigramme de programmation</strong> - Pour les algorithmes informatiques</li>
+                        <li><strong>Organigramme de processus</strong> - Pour les flux de travail</li>
+                        <li><strong>Organigramme décisionnel</strong> - Pour les arbres de décision</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- MODULE 2 -->
+            <div class="module">
+                <h2 class="module-title">Module 2 : Les Symboles Normalisés</h2>
+                
+                <div class="submodule">
+                    <h3>2.1 Les formes géométriques et leur signification</h3>
+                    
+                    <div class="symbols-grid">
+                        <div class="symbol-card">
+                            <span class="symbol-shape">○</span>
+                            <div class="symbol-name">Début/Fin</div>
+                            <div class="symbol-desc">Point de départ ou d'arrivée</div>
+                        </div>
+                        <div class="symbol-card">
+                            <span class="symbol-shape">▭</span>
+                            <div class="symbol-name">Traitement/Opération</div>
+                            <div class="symbol-desc">Action ou traitement</div>
+                        </div>
+                        <div class="symbol-card">
+                            <span class="symbol-shape">◇</span>
+                            <div class="symbol-name">Décision/Test</div>
+                            <div class="symbol-desc">Condition ou choix</div>
+                        </div>
+                        <div class="symbol-card">
+                            <span class="symbol-shape">▱</span>
+                            <div class="symbol-name">Entrée/Sortie</div>
+                            <div class="symbol-desc">Données d'entrée ou de sortie</div>
+                        </div>
+                        <div class="symbol-card">
+                            <span class="symbol-shape">→</span>
+                            <div class="symbol-name">Flux de direction</div>
+                            <div class="symbol-desc">Sens de déroulement</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="submodule">
+                    <h3>2.2 Règles de construction</h3>
+                    <ul>
+                        <li>Lecture de haut en bas et de gauche à droite</li>
+                        <li>Un seul point de début</li>
+                        <li>Flèches obligatoires entre chaque symbole</li>
+                        <li>Lisibilité et aération</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- MODULE 3 -->
+            <div class="module">
+                <h2 class="module-title">Module 3 : Méthodologie de Création</h2>
+                
+                <div class="submodule">
+                    <h3>3.1 Étapes de conception</h3>
+                    <ol>
+                        <li>Analyse du problème à résoudre</li>
+                        <li>Identification des actions principales</li>
+                        <li>Structuration des décisions</li>
+                        <li>Validation de la logique</li>
+                    </ol>
+                </div>
+                
+                <div class="submodule">
+                    <h3>3.2 Bonnes pratiques</h3>
+                    <ul>
+                        <li>Utiliser un langage clair et concis</li>
+                        <li>Limiter le nombre d'étapes par page</li>
+                        <li>Tester mentalement chaque chemin</li>
+                        <li>Faire relire par un pair</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- MODULE 4 à 8 seront dans l'onglet Exemples et Exercices -->
+            
+            <div class="action-buttons">
+                <button class="btn btn-info" onclick="toggleTab('examples')">Voir les exemples pratiques</button>
+                <button class="btn" onclick="toggleTab('exercises')">Passer aux exercices</button>
+            </div>
+        </div>
+
+        <!-- ONGLET EXEMPLES -->
+        <div class="tab-content" id="examples">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">Exemples Pratiques Détaillés</h2>
+            
+            <!-- MODULE 4 -->
+            <div class="module">
+                <h2 class="module-title">Module 4 : Exemple Pratique Détaillé</h2>
+                
+                <div class="submodule">
+                    <h3>4.1 Cas d'étude : Système d'arrosage automatique</h3>
+                    <div class="concept">
+                        <h4>Problème</h4>
+                        <p>Concevoir un système qui :</p>
+                        <ul>
+                            <li>Mesure l'humidité du sol</li>
+                            <li>Arrose si nécessaire</li>
+                            <li>Respecte des plages horaires</li>
+                            <li>Signale les défauts</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="submodule">
+                    <h3>4.2 Construction pas à pas</h3>
+                    
+                    <div class="mermaid-container" id="example-diagram-1">
+                        <div class="zoom-indicator">Cliquer pour agrandir</div>
+                        <div class="diagram-placeholder">Chargement du diagramme...</div>
+                    </div>
+                    
+                    <div class="explanation">
+                        <h3>Explication du système d'arrosage automatique</h3>
+                        <ol>
+                            <li><strong>Initialisation</strong> - Démarrage du système</li>
+                            <li><strong>Vérification horaire</strong> - Contrôle si on est dans la plage 7h-20h</li>
+                            <li><strong>Mesure d'humidité</strong> - Lecture du capteur d'humidité du sol</li>
+                            <li><strong>Décision d'arrosage</strong> - Si humidité < 30%, activer la pompe</li>
+                            <li><strong>Contrôle de pression</strong> - Vérification du bon fonctionnement</li>
+                            <li><strong>Boucle de surveillance</strong> - Retour au début après attente</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MODULE 5 -->
+            <div class="module">
+                <h2 class="module-title">Module 5 : Applications STI2D</h2>
+                
+                <div class="submodule">
+                    <h3>5.1 En SIN (Systèmes d'Information et Numérique)</h3>
+                    <div class="application-card">
+                        <h4>Algorithmes de tri</h4>
+                        <p>Organigrammes pour trier des données selon différents critères</p>
+                    </div>
+                    <div class="application-card">
+                        <h4>Gestion de bases de données</h4>
+                        <p>Flux de traitement des requêtes et mises à jour</p>
+                    </div>
+                    <div class="application-card">
+                        <h4>Protocoles de communication</h4>
+                        <p>Séquences d'échange entre systèmes</p>
+                    </div>
+                </div>
+                
+                <div class="submodule">
+                    <h3>5.2 En ITEC (Innovation Technologique et Éco-Conception)</h3>
+                    <div class="application-card">
+                        <h4>Processus de fabrication</h4>
+                        <p>Organisation des étapes de production</p>
+                    </div>
+                    <div class="application-card">
+                        <h4>Contrôle qualité</h4>
+                        <p>Vérifications et tests des produits</p>
+                    </div>
+                    <div class="application-card">
+                        <h4>Logistique</h4>
+                        <p>Gestion des flux de matières et produits</p>
+                    </div>
+                </div>
+                
+                <div class="submodule">
+                    <h3>5.3 En EE (Énergie et Environnement)</h3>
+                    <div class="application-card">
+                        <h4>Gestion de production d'énergie</h4>
+                        <p>Optimisation des sources d'énergie renouvelables</p>
+                    </div>
+                    <div class="application-card">
+                        <h4>Optimisation énergétique</h4>
+                        <p>Réduction de la consommation d'énergie</p>
+                    </div>
+                    <div class="application-card">
+                        <h4>Contrôle environnemental</h4>
+                        <p>Surveillance des paramètres écologiques</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn" onclick="toggleTab('course')">Revoir le cours</button>
+                <button class="btn btn-info" onclick="toggleTab('exercises')">Passer aux exercices</button>
+            </div>
+        </div>
+
+        <!-- ONGLET EXERCICES -->
+        <div class="tab-content" id="exercises">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">Exercices Pratiques</h2>
+            
+            <!-- MODULE 7 -->
+            <div class="module">
+                <h2 class="module-title">Module 7 : Exercices Pratiques</h2>
+                
+                <div class="exercise-section">
+                    <div class="exercise">
+                        <h2>EXERCICE 1 : CONTRÔLE D'ACCÈS</h2>
+                        <h3>Énoncé :</h3>
+                        <p>Créer un organigramme pour un système de contrôle d'accès avec :</p>
+                        <ul>
+                            <li>Lecture de badge</li>
+                            <li>Vérification des droits</li>
+                            <li>Ouverture porte si autorisé</li>
+                            <li>Journalisation des accès</li>
+                        </ul>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-success" onclick="showSolution(1)">Voir la solution</button>
+                            <button class="btn" onclick="toggleTab('solutions')">Toutes les solutions</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-section">
+                    <div class="exercise">
+                        <h2>EXERCICE 2 : GESTION DE TEMPÉRATURE</h2>
+                        <h3>Énoncé :</h3>
+                        <p>Concevoir un organigramme pour un système de régulation de température :</p>
+                        <ul>
+                            <li>Mesure température ambiante</li>
+                            <li>Comparaison avec consigne</li>
+                            <li>Activation chauffage/refroidissement</li>
+                            <li>Sécurité surchauffe</li>
+                        </ul>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-success" onclick="showSolution(2)">Voir la solution</button>
+                            <button class="btn" onclick="toggleTab('solutions')">Toutes les solutions</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MODULE 8 -->
+            <div class="module">
+                <h2 class="module-title">Module 8 : Évaluation et Correction</h2>
+                
+                <div class="submodule">
+                    <h3>8.1 Grille d'évaluation</h3>
+                    <ul>
+                        <li><strong>Logique (40%)</strong> : Cohérence des décisions</li>
+                        <li><strong>Structure (30%)</strong> : Respect des normes</li>
+                        <li><strong>Lisibilité (20%)</strong> : Clarté de présentation</li>
+                        <li><strong>Complétude (10%)</strong> : Prise en compte de tous les cas</li>
+                    </ul>
+                </div>
+                
+                <div class="submodule">
+                    <h3>8.2 Correction type</h3>
+                    <ul>
+                        <li>Vérification des points d'entrée/sortie</li>
+                        <li>Test de tous les scénarios</li>
+                        <li>Optimisation des boucles</li>
+                        <li>Validation des conditions</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn" onclick="toggleTab('examples')">Revoir les exemples</button>
+                <button class="btn btn-info" onclick="toggleTab('solutions')">Voir les corrections</button>
+            </div>
+        </div>
+
+        <!-- ONGLET SOLUTIONS -->
+        <div class="tab-content" id="solutions">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">Corrections des Exercices</h2>
+            
+            <!-- EXERCICE 1 -->
+            <div class="exercise-section">
+                <div class="correction">
+                    <h2>CORRECTION EXERCICE 1 - CONTRÔLE D'ACCÈS</h2>
+                    
+                    <div class="mermaid-container" id="diagram-1">
+                        <div class="zoom-indicator">Cliquer pour agrandir</div>
+                        <div class="diagram-placeholder">Chargement du diagramme...</div>
+                    </div>
+                    
+                    <div class="explanation">
+                        <h3>Explication du processus :</h3>
+                        <ol>
+                            <li><strong>Début</strong> - Initialisation du système</li>
+                            <li><strong>Lecture badge</strong> - Scan de l'identifiant</li>
+                            <li><strong>Vérification des droits</strong> - Consultation de la base d'autorisations
+                                <ul>
+                                    <li>Si <strong>autorisé</strong> : ouverture de la porte puis journalisation</li>
+                                    <li>Si <strong>refusé</strong> : affichage d'un message d'erreur</li>
+                                </ul>
+                            </li>
+                            <li><strong>Journalisation</strong> - Enregistrement de l'accès (date, heure, utilisateur)</li>
+                            <li><strong>Fin</strong> - Processus terminé</li>
+                        </ol>
+                    </div>
+
+                    <div class="key-points">
+                        <h3>Points clés :</h3>
+                        <ul>
+                            <li>Vérification en temps réel des autorisations</li>
+                            <li>Traçabilité complète des accès</li>
+                            <li>Gestion sécurisée des entrées/sorties</li>
+                            <li>Séparation claire des chemins d'autorisation et de refus</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 2 -->
+            <div class="exercise-section">
+                <div class="correction">
+                    <h2>CORRECTION EXERCICE 2 - GESTION DE TEMPÉRATURE</h2>
+                    
+                    <div class="mermaid-container" id="diagram-2">
+                        <div class="zoom-indicator">Cliquer pour agrandir</div>
+                        <div class="diagram-placeholder">Chargement du diagramme...</div>
+                    </div>
+                    
+                    <div class="explanation">
+                        <h3>Explication du processus :</h3>
+                        <ol>
+                            <li><strong>Début</strong> - Initialisation du système</li>
+                            <li><strong>Mesure température</strong> - Lecture du capteur de température</li>
+                            <li><strong>Comparaison avec consigne</strong> - Vérification de l'écart
+                                <ul>
+                                    <li>Si <strong>trop froid</strong> : activation du chauffage</li>
+                                    <li>Si <strong>trop chaud</strong> : activation du refroidissement</li>
+                                    <li>Si <strong>température OK</strong> : maintien du statu quo</li>
+                                </ul>
+                            </li>
+                            <li><strong>Contrôle de sécurité</strong> - Vérification des températures extrêmes</li>
+                            <li><strong>Boucle de régulation</strong> - Retour à la mesure après un délai</li>
+                        </ol>
+                    </div>
+
+                    <div class="key-points">
+                        <h3>Points clés :</h3>
+                        <ul>
+                            <li>Régulation proportionnelle de la température</li>
+                            <li>Sécurité intégrée contre les surchauffes</li>
+                            <li>Boucle de contrôle continue</li>
+                            <li>Optimisation énergétique</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn" onclick="toggleTab('exercises')">Retour aux exercices</button>
+                <button class="btn btn-info" onclick="toggleTab('resources')">Voir les ressources</button>
+            </div>
+        </div>
+
+        <!-- ONGLET RESSOURCES -->
+        <div class="tab-content" id="resources">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">Ressources supplémentaires</h2>
+            
+            <!-- ANNEXES -->
+            <div class="module">
+                <h2 class="module-title">Annexes</h2>
+                
+                <div class="submodule">
+                    <h3>Glossaire</h3>
+                    <div class="concept">
+                        <h4>Algorithme</h4>
+                        <p>Suite d'instructions pour résoudre un problème</p>
+                    </div>
+                    <div class="concept">
+                        <h4>Processus</h4>
+                        <p>Enchaînement d'activités pour produire un résultat</p>
+                    </div>
+                    <div class="concept">
+                        <h4>Boucle</h4>
+                        <p>Répétition d'instructions jusqu'à condition</p>
+                    </div>
+                </div>
+                
+                <div class="submodule">
+                    <h3>Ressources complémentaires</h3>
+                    <ul>
+                        <li>Norme ISO 5807 sur les organigrammes</li>
+                        <li>Exemples de projets STI2D</li>
+                        <li>Templates réutilisables</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- MODULE 6 -->
+            <div class="module">
+                <h2 class="module-title">Module 6 : Outils de Réalisation</h2>
+                
+                <div class="submodule">
+                    <h3>6.1 Logiciels spécialisés</h3>
+                    <ul>
+                        <li><strong>Draw.io</strong> (gratuit) - Outil en ligne polyvalent</li>
+                        <li><strong>Lucidchart</strong> - Solution professionnelle</li>
+                        <li><strong>Microsoft Visio</strong> - Standard en entreprise</li>
+                        <li><strong>yEd Graph Editor</strong> - Logiciel gratuit puissant</li>
+                    </ul>
+                </div>
+                
+                <div class="submodule">
+                    <h3>6.2 Méthode manuelle</h3>
+                    <ul>
+                        <li>Papier millimétré</li>
+                        <li>Gabarits de dessin</li>
+                        <li>Stylos de couleurs</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn" onclick="toggleTab('course')">Retour au cours</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Cours Organigrammes - STI2D | Support pédagogique</p>
+            <p class="author-signature">Dr. A. BLORFAN</p>
+            <p class="academic-year">Année scolaire 2025/2026</p>
+        </div>
+    </div>
+
+    <script>
+        // Configuration Mermaid
+        mermaid.initialize({
+            startOnLoad: false, // Nous allons initialiser manuellement
+            theme: 'default',
+            securityLevel: 'loose',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+        
+        // Définir les diagrammes
+        const diagrams = {
+            // Exemple pratique (Module 4)
+            'example-1': `flowchart TD
+    A[Début] --> B[Initialiser le système]
+    B --> C[Lire l'heure actuelle]
+    C --> D{Entre 7h et 20h?}
+    D -->|Non| E[Attendre 5 minutes]
+    E --> C
+    D -->|Oui| F[Mesurer l'humidité du sol]
+    F --> G{Humidité < 30%?}
+    G -->|Non| E
+    G -->|Oui| H[Activer la pompe]
+    H --> I[Attendre 2 minutes]
+    I --> J[Désactiver la pompe]
+    J --> K[Vérifier la pression]
+    K --> L{Pression OK?}
+    L -->|Oui| E
+    L -->|Non| M[Activer l'alarme défaut]
+    M --> N[Fin]`,
+            
+            // Correction exercice 1
+            1: `flowchart TD
+    A[Début] --> B[Lecture badge]
+    B --> C{Vérification des droits}
+    C -->|Accès autorisé| D[Ouvrir porte]
+    D --> E[Journaliser l'accès]
+    E --> F[Fin]
+    C -->|Accès refusé| G[Afficher &quot;Accès refusé&quot;]
+    G --> F`,
+            
+            // Correction exercice 2
+            2: `flowchart TD
+    A[Début] --> B[Mesurer température]
+    B --> C{Comparaison avec consigne}
+    C -->|Trop froid < 18°C| D[Activer chauffage]
+    C -->|Trop chaud > 24°C| E[Activer refroidissement]
+    C -->|Température OK| F[Maintenir état actuel]
+    D --> G[Contrôle sécurité]
+    E --> G
+    F --> G
+    G --> H{Température > 35°C?}
+    H -->|Oui| I[Couper tous les systèmes]
+    I --> J[Alarme surchauffe]
+    J --> K[Fin]
+    H -->|Non| L[Attendre 1 minute]
+    L --> B`
+        };
+        
+        // Fonction pour rendre un diagramme
+        function renderDiagram(containerId, diagramCode) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            // Vider le conteneur
+            container.innerHTML = '';
+            
+            // Créer un nouvel élément pour le diagramme
+            const diagramElement = document.createElement('div');
+            diagramElement.className = 'mermaid';
+            diagramElement.textContent = diagramCode;
+            container.appendChild(diagramElement);
+            
+            // Ajouter l'indicateur de zoom
+            const zoomIndicator = document.createElement('div');
+            zoomIndicator.className = 'zoom-indicator';
+            zoomIndicator.textContent = 'Cliquer pour agrandir';
+            container.appendChild(zoomIndicator);
+            
+            // Initialiser Mermaid sur cet élément
+            try {
+                mermaid.init(undefined, diagramElement);
+            } catch (error) {
+                console.error('Erreur lors du rendu du diagramme:', error);
+                container.innerHTML = '<div class="diagram-placeholder">Erreur lors du chargement du diagramme</div>';
+            }
+        }
+        
+        // Fonction pour rendre tous les diagrammes d'un onglet
+        function renderTabDiagrams(tabId) {
+            if (tabId === 'examples') {
+                renderDiagram('example-diagram-1', diagrams['example-1']);
+            } else if (tabId === 'solutions') {
+                renderDiagram('diagram-1', diagrams[1]);
+                renderDiagram('diagram-2', diagrams[2]);
+            }
+        }
+        
+        // Gestion des onglets
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                toggleTab(tabId);
+            });
+        });
+        
+        function toggleTab(tabId) {
+            // Désactiver tous les onglets et contenus
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            // Activer l'onglet sélectionné
+            document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+            
+            // Rendre les diagrammes de l'onglet actif
+            setTimeout(() => {
+                renderTabDiagrams(tabId);
+            }, 300);
+        }
+        
+        // Fonction pour afficher une solution spécifique
+        function showSolution(exerciseNumber) {
+            toggleTab('solutions');
+            // Faire défiler jusqu'à l'exercice spécifique
+            setTimeout(() => {
+                const solutions = document.getElementById('solutions');
+                const exercise = solutions.querySelectorAll('.exercise-section')[exerciseNumber - 1];
+                if (exercise) {
+                    exercise.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 500);
+        }
+        
+        // Fonctionnalité de zoom interactif
+        document.addEventListener('click', function(e) {
+            // Vérifier si l'élément cliqué est un conteneur de diagramme
+            if (e.target.closest('.mermaid-container')) {
+                const container = e.target.closest('.mermaid-container');
+                
+                if (container.classList.contains('zoomed')) {
+                    // Réduire le diagramme
+                    container.classList.remove('zoomed');
+                    container.querySelector('.zoom-indicator').textContent = 'Cliquer pour agrandir';
+                } else {
+                    // Agrandir le diagramme
+                    document.querySelectorAll('.mermaid-container.zoomed').forEach(el => {
+                        el.classList.remove('zoomed');
+                        el.querySelector('.zoom-indicator').textContent = 'Cliquer pour agrandir';
+                    });
+                    
+                    container.classList.add('zoomed');
+                    container.querySelector('.zoom-indicator').textContent = 'Cliquer pour réduire';
+                }
+            } else {
+                // Si on clique en dehors d'un diagramme zoomé, le réduire
+                document.querySelectorAll('.mermaid-container.zoomed').forEach(el => {
+                    el.classList.remove('zoomed');
+                    el.querySelector('.zoom-indicator').textContent = 'Cliquer pour agrandir';
+                });
+            }
+        });
+        
+        // Rendre les diagrammes initiaux au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            // Rendre les diagrammes de l'onglet actif
+            renderTabDiagrams('course');
+        });
+    </script>
+</body>
+</html>
